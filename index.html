@@ -94,9 +94,11 @@ section {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, opacity 1s ease;
+    opacity: 0;
+    transform: translateY(20px);
 }
-section:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+section.visible { opacity: 1; transform: translateY(0); }
 
 h2 {
     font-size: 2rem;
@@ -108,21 +110,6 @@ h2 {
 
 p { font-size: 1rem; color: var(--text-color); }
 
-/* Skills */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-.skill-category {
-    background: var(--card-background);
-    padding: 20px;
-    border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
-    color: var(--text-color);
-    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
-}
-.skill-category:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
-.skill-category h3 { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 10px; }
-.skill-category ul { list-style: none; padding-left: 0; }
-.skill-category li { padding: 5px 0; font-weight: 500; }
-
 /* Projects */
 .project-list { display: grid; gap: 20px; }
 .project-item {
@@ -133,17 +120,36 @@ p { font-size: 1rem; color: var(--text-color); }
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 .project-item:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.project-item img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    transition: transform var(--transition-speed) ease;
+}
+.project-item img:hover { transform: scale(1.05); }
 .project-item h3 { font-size: 1.25rem; color: var(--text-color); margin-bottom: 5px; }
-.project-item p { margin-bottom: 10px; }
 .project-item a { font-weight: 600; text-decoration: none; color: var(--primary-color); }
 .project-item a:hover { text-decoration: underline; }
 
-/* Contact */
-.contact-info { display: flex; flex-direction: column; gap: 15px; }
-.contact-item { display: flex; align-items: center; gap: 15px; color: var(--text-color); }
-.contact-item i { color: var(--primary-color); font-size: 1.2rem; }
+/* Skills */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.skill-category {
+    background: var(--card-background);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+.skill-category:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.skill-category img { width: 50px; margin-bottom: 10px; }
+.skill-category h3 { font-size: 1.3rem; color: var(--primary-color); margin-bottom: 10px; }
+.skill-category ul { list-style: none; padding-left: 0; }
+.skill-category li { padding: 5px 0; font-weight: 500; }
 
 /* Education */
 .education-wrapper {
@@ -165,6 +171,11 @@ p { font-size: 1rem; color: var(--text-color); }
 }
 .education-box:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
 
+/* Contact */
+.contact-info { display: flex; flex-direction: column; gap: 15px; }
+.contact-item { display: flex; align-items: center; gap: 15px; color: var(--text-color); }
+.contact-item i { color: var(--primary-color); font-size: 1.2rem; }
+
 footer { text-align: center; padding: 20px; font-size: 0.9rem; color: var(--light-text-color); margin-top: 30px; }
 
 @media (max-width: 768px) {
@@ -183,9 +194,9 @@ footer { text-align: center; padding: 20px; font-size: 0.9rem; color: var(--ligh
         <h1>Mangali Janardhan</h1>
         <p>Full Stack Developer | Java, JavaScript, Python, SQL</p>
         <div class="social-links">
-            <a href="https://www.linkedin.com/in/mangali-janardhan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/janardhan493" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="mailto:janardhan59w@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/mangali-janardhan" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/janardhan493" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+            <a href="mailto:janardhan59w@gmail.com"><i class="fas fa-envelope"></i></a>
         </div>
     </header>
 
@@ -199,27 +210,28 @@ footer { text-align: center; padding: 20px; font-size: 0.9rem; color: var(--ligh
 
     <section id="about">
         <h2>About Me</h2>
-        <p>
-            As a passionate and results-driven <strong>B.Tech Computer Science graduate</strong>, I specialize in building robust and scalable web applications. With a strong foundation in both front-end and back-end technologies, I'm proficient in <strong>Java, JavaScript, Python, and SQL</strong>. My experience includes creating responsive user interfaces and developing complex server-side logic. I am dedicated to writing clean, efficient code and eager to contribute innovative solutions to dynamic teams.
-        </p>
+        <p>As a passionate and results-driven <strong>B.Tech Computer Science graduate</strong>, I specialize in building robust and scalable web applications. I am proficient in <strong>Java, JavaScript, Python, and SQL</strong> and focus on creating responsive UIs and efficient server-side logic.</p>
     </section>
 
     <section id="projects">
         <h2>Projects</h2>
         <div class="project-list">
             <div class="project-item">
+                <img src="https://via.placeholder.com/600x300?text=Atomic+Habit+Tracker" alt="Atomic Habit Tracker">
                 <h3>Atomic Habit Tracker</h3>
-                <p>A front-end web application built with <strong>HTML, CSS, and JavaScript</strong> to help users monitor and build daily routines.</p>
-                <a href="https://github.com/Janardhan493/AtomicHabit.git">View Project <i class="fas fa-external-link-alt"></i></a>
+                <p>A front-end web application built with <strong>HTML, CSS, JavaScript</strong> to help users monitor daily routines.</p>
+                <a href="https://github.com/Janardhan493/AtomicHabit.git">View Project</a>
             </div>
             <div class="project-item">
+                <img src="https://via.placeholder.com/600x300?text=PG+Maintain+System" alt="PG Maintain System">
                 <h3>PG Maintain System</h3>
-                <p>A full-stack system for managing paying guest (PG) details, rent, and occupancy using <strong>Java, JDBC, MySQL</strong>.</p>
-                <a href="https://github.com/Janardhan493/pg-maintain-monitor.git">View Project <i class="fas fa-external-link-alt"></i></a>
+                <p>A full-stack system for managing PG details, rent, and occupancy using <strong>Java, JDBC, MySQL</strong>.</p>
+                <a href="https://github.com/Janardhan493/pg-maintain-monitor.git">View Project</a>
             </div>
             <div class="project-item">
+                <img src="https://via.placeholder.com/600x300?text=Pothole+Detection" alt="Pothole Detection">
                 <h3>Pothole Detection System</h3>
-                <p>An AI-powered system designed to detect potholes in real-time using <strong>Python, YOLOv8, OpenCV, Streamlit</strong>.</p>
+                <p>An AI system detecting potholes in real-time using <strong>Python, YOLOv8, OpenCV, Streamlit</strong>.</p>
             </div>
         </div>
     </section>
@@ -228,36 +240,20 @@ footer { text-align: center; padding: 20px; font-size: 0.9rem; color: var(--ligh
         <h2>Skills</h2>
         <div class="skills-grid">
             <div class="skill-category">
-                <h3>Languages</h3>
-                <ul>
-                    <li>Java</li>
-                    <li>JavaScript</li>
-                    <li>Python</li>
-                    <li>SQL</li>
-                    <li>HTML5</li>
-                    <li>CSS3</li>
-                </ul>
+                <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png" alt="Java">
+                <h3>Java</h3>
             </div>
             <div class="skill-category">
-                <h3>Frameworks & Tools</h3>
-                <ul>
-                    <li>Spring & Hibernate</li>
-                    <li>Streamlit</li>
-                    <li>JDBC</li>
-                    <li>Git & GitHub</li>
-                    <li>VS Code</li>
-                    <li>Maven</li>
-                </ul>
+                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JavaScript">
+                <h3>JavaScript</h3>
             </div>
             <div class="skill-category">
-                <h3>Soft Skills</h3>
-                <ul>
-                    <li>Problem-Solving</li>
-                    <li>Communication</li>
-                    <li>Teamwork</li>
-                    <li>Adaptability</li>
-                    <li>Time Management</li>
-                </ul>
+                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Python">
+                <h3>Python</h3>
+            </div>
+            <div class="skill-category">
+                <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt="SQL">
+                <h3>SQL</h3>
             </div>
         </div>
     </section>
@@ -296,11 +292,11 @@ footer { text-align: center; padding: 20px; font-size: 0.9rem; color: var(--ligh
             </div>
             <div class="contact-item">
                 <i class="fas fa-link"></i>
-                <a href="https://www.linkedin.com/in/mangali-janardhan" target="_blank" rel="noopener">linkedin.com/in/mangali-janardhan</a>
+                <a href="https://www.linkedin.com/in/mangali-janardhan">linkedin.com/in/mangali-janardhan</a>
             </div>
             <div class="contact-item">
                 <i class="fab fa-github"></i>
-                <a href="https://github.com/janardhan493" target="_blank" rel="noopener">github.com/janardhan493</a>
+                <a href="https://github.com/janardhan493">github.com/janardhan493</a>
             </div>
         </div>
     </section>
@@ -310,5 +306,17 @@ footer { text-align: center; padding: 20px; font-size: 0.9rem; color: var(--ligh
     &copy; 2025 Mangali Janardhan. All rights reserved.
 </footer>
 
+<script>
+// Scroll fade-in animation
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + window.innerHeight - 100;
+    sections.forEach(section => {
+        if (scrollY > section.offsetTop) {
+            section.classList.add('visible');
+        }
+    });
+});
+</script>
 </body>
 </html>
