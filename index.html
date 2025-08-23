@@ -1,244 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mangali Janardhan | Full Stack Developer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mangali Janardhan | Full Stack Developer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
-        :root {
-            --primary-color: #0077b6;
-            --secondary-color: #023e8a;
-            --background-color: #f0f2f5;
-            --card-background: #ffffff;
-            --text-color: #333;
-            --light-text-color: #555;
-            --border-radius: 10px;
-            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
+/* Root Variables */
+:root {
+    --primary-color: #0077b6;
+    --secondary-color: #023e8a;
+    --background-color: #f0f2f5;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --light-text-color: #555;
+    --border-radius: 15px;
+    --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
 
-        * { margin:0; padding:0; box-sizing:border-box; }
+/* Global Styles */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+.container { max-width: 1100px; margin:auto; padding:0 20px; }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            background-color: var(--background-color);
-            color: var(--text-color);
-            padding: 20px;
-            scroll-behavior: smooth;
-        }
+/* Header */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    position: relative;
+    overflow: hidden;
+}
+header::after {
+    content:"";
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(255,255,255,0.05);
+    animation: shimmer 3s infinite linear;
+}
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+header h1 { font-size:3rem; margin-bottom:10px; animation: fadeInDown 1s ease forwards; }
+header p { font-size:1.2rem; font-weight:300; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); animation: fadeInUp 1s ease forwards; }
+.social-links { margin-top:20px; }
+.social-links a {
+    color:#fff;
+    font-size:1.6rem;
+    margin:0 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.social-links a:hover { transform: scale(1.3) rotate(10deg); color:#f8f9fa; }
 
-        .container { max-width: 1100px; margin: auto; }
+/* Navigation */
+nav {
+    background: var(--card-background);
+    padding:15px 0;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align:center;
+    margin:30px 0;
+}
+nav a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight:600;
+    margin:0 20px;
+    font-size:1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+nav a::after {
+    content:'';
+    position:absolute;
+    width:0; height:2px; display:block;
+    background: var(--primary-color);
+    transition:0.4s;
+    left:0; bottom:-5px;
+}
+nav a:hover::after { width:100%; }
 
-        header {
-            text-align: center;
-            padding: 50px 20px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: #fff;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            margin-bottom: 30px;
-        }
+/* Section Styling */
+section {
+    background: var(--card-background);
+    padding:50px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom:30px;
+    opacity:0;
+    transform: translateY(40px);
+    animation: fadeUp 1s forwards;
+}
+section:nth-of-type(1) { animation-delay:0.2s; }
+section:nth-of-type(2) { animation-delay:0.4s; }
+section:nth-of-type(3) { animation-delay:0.6s; }
+section:nth-of-type(4) { animation-delay:0.8s; }
+h2 {
+    font-size:2rem;
+    color: var(--secondary-color);
+    border-bottom:3px solid var(--primary-color);
+    padding-bottom:10px;
+    margin-bottom:20px;
+}
+p { font-size:1rem; color: var(--light-text-color); }
+.project-list, .skills-grid { display:grid; gap:20px; }
+.project-item {
+    border-left:4px solid var(--primary-color);
+    padding-left:20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-item:hover { transform: translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.2); }
+.project-item a { font-weight:600; color: var(--primary-color); }
+.project-item a:hover { text-decoration:underline; color: var(--secondary-color); }
 
-        header h1 { font-size: 3rem; font-weight: 700; margin-bottom: 10px; }
-        header p { font-size: 1.2rem; font-weight: 300; color: #f0f0f0; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+/* Skills */
+.skills-grid { grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); }
+.skill-category h3 { font-size:1.5rem; color: var(--primary-color); margin-bottom:10px; }
+.skill-category li { padding:5px 0; border-bottom:1px dashed #e0e0e0; }
 
-        .social-links { margin-top: 20px; }
-        .social-links a {
-            color: #fff;
-            font-size: 1.5rem;
-            margin: 0 15px;
-            transition: transform 0.3s ease;
-        }
-        .social-links a:hover { transform: scale(1.2); color: #f8f9fa; }
+/* Contact */
+.contact-info { display:flex; flex-direction:column; gap:15px; }
+.contact-item { display:flex; align-items:center; gap:15px; color: var(--light-text-color); transition: all 0.3s ease; }
+.contact-item i { color: var(--primary-color); font-size:1.2rem; }
+.contact-item:hover { color: var(--secondary-color); transform: translateX(5px); }
 
-        nav {
-            background: var(--card-background);
-            padding: 15px 0;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        nav a {
-            color: var(--secondary-color);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            margin: 0 20px;
-            transition: color 0.3s ease, border-bottom 0.3s ease;
-            position: relative;
-        }
-        nav a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            display: block;
-            margin-top: 5px;
-            right: 0;
-            background: var(--primary-color);
-            transition: width 0.4s ease;
-        }
-        nav a:hover::after { width: 100%; left: 0; background: var(--primary-color); }
+/* Footer */
+footer { text-align:center; padding:20px; color: var(--light-text-color); margin-top:30px; }
 
-        section {
-            background: var(--card-background);
-            padding: 40px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            margin-bottom: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        h2 {
-            font-size: 2rem;
-            color: var(--secondary-color);
-            border-bottom: 3px solid var(--primary-color);
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        p { font-size: 1rem; color: var(--light-text-color); }
+/* Animations */
+@keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes fadeUp { to {opacity:1; transform:translateY(0);} }
 
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .skill-category h3 { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 10px; }
-        .skill-category ul { list-style: none; padding-left: 0; }
-        .skill-category li { padding: 5px 0; border-bottom: 1px dashed #e0e0e0; }
-
-        .project-list { display: grid; gap: 20px; }
-        .project-item { border-left: 4px solid var(--primary-color); padding-left: 20px; position: relative; }
-        .project-item h3 { font-size: 1.25rem; color: var(--text-color); margin-bottom: 5px; }
-        .project-item p { margin-bottom: 10px; }
-        .project-item a { font-weight: 600; }
-        .project-item a:hover { text-decoration: underline; }
-
-        .contact-info { display: flex; flex-direction: column; gap: 15px; }
-        .contact-item { display: flex; align-items: center; gap: 15px; color: var(--light-text-color); }
-        .contact-item i { color: var(--primary-color); font-size: 1.2rem; }
-
-        footer { text-align: center; padding: 20px; font-size: 0.9rem; color: var(--light-text-color); margin-top: 30px; }
-
-        @media (max-width: 768px) {
-            header h1 { font-size: 2.5rem; }
-            nav a { display: block; margin: 10px 0; }
-            .skills-grid { grid-template-columns: 1fr; }
-            section { padding: 30px; }
-        }
-    </style>
+@media(max-width:768px){
+    header h1{font-size:2.5rem;}
+    nav a{display:block;margin:10px 0;}
+    section{padding:30px;}
+    .skills-grid{grid-template-columns:1fr;}
+}
+</style>
 </head>
 <body>
 
 <div class="container">
-    <header>
-        <h1>Mangali Janardhan</h1>
-        <p>Full Stack Developer | Java, JavaScript, Python, SQL</p>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/mangali-janardhan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/janardhan493" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        </div>
-    </header>
+<header>
+    <h1>Mangali Janardhan</h1>
+    <p>Full Stack Developer | Java, JavaScript, Python, SQL</p>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/mangali-janardhan" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/janardhan493" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+</header>
 
-    <nav>
-        <a href="#about">About Me</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<nav>
+    <a href="#about">About Me</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+</nav>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            As a passionate and results-driven <strong>B.Tech Computer Science graduate</strong>, I specialize in building robust and scalable web applications. With a strong foundation in both front-end and back-end technologies, I'm proficient in <strong>Java, JavaScript, Python, and SQL</strong>. My experience includes creating responsive user interfaces and developing complex server-side logic. I am dedicated to writing clean, efficient code and eager to contribute innovative solutions to dynamic teams.
-        </p>
-    </section>
+<section id="about">
+<h2>About Me</h2>
+<p>
+As a passionate and results-driven <strong>B.Tech Computer Science graduate</strong>, I specialize in building robust and scalable web applications. Proficient in <strong>Java, JavaScript, Python, and SQL</strong>, I create responsive interfaces and efficient back-end logic. Dedicated to clean, modern code and innovative solutions.
+</p>
+</section>
 
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="project-list">
-            <div class="project-item">
-                <h3>Atomic Habit Tracker</h3>
-                <p>A front-end web application built with <strong>HTML, CSS, and JavaScript</strong> to help users monitor and build daily routines. The project focuses on a clean user interface and intuitive tracking features.</p>
-                <a href="https://github.com/Janardhan493/AtomicHabit.git">View Project <i class="fas fa-external-link-alt"></i></a>
-            </div>
-            <div class="project-item">
-                <h3>PG Maintain System</h3>
-                <p>A full-stack system for managing paying guest (PG) details, rent, and occupancy. This application was developed using <strong>Java and JDBC</strong> with a <strong>MySQL</strong> database, demonstrating strong back-end and database management skills.</p>
-                <a href="https://github.com/Janardhan493/pg-maintain-monitor.git">View Project <i class="fas fa-external-link-alt"></i></a>
-            </div>
-            <div class="project-item">
-                <h3>Pothole Detection System</h3>
-                <p>An innovative AI-powered system designed to detect potholes in real-time. The project utilizes <strong>Python, YOLOv8, OpenCV, and Streamlit</strong>, showcasing proficiency in machine learning and data science libraries.</p>
-            </div>
-        </div>
-    </section>
+<section id="projects">
+<h2>Projects</h2>
+<div class="project-list">
+<div class="project-item">
+<h3>Atomic Habit Tracker</h3>
+<p>A front-end application built with <strong>HTML, CSS, JavaScript</strong> to monitor and build daily routines.</p>
+<a href="https://github.com/Janardhan493/AtomicHabit.git">View Project <i class="fas fa-external-link-alt"></i></a>
+</div>
+<div class="project-item">
+<h3>PG Maintain System</h3>
+<p>A full-stack system for PG details, rent, and occupancy using <strong>Java, JDBC, MySQL</strong>.</p>
+<a href="https://github.com/Janardhan493/pg-maintain-monitor.git">View Project <i class="fas fa-external-link-alt"></i></a>
+</div>
+<div class="project-item">
+<h3>Pothole Detection System</h3>
+<p>An AI-powered system detecting potholes in real-time using <strong>Python, YOLOv8, OpenCV, Streamlit</strong>.</p>
+</div>
+</div>
+</section>
 
-    <section id="skills">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>Languages</h3>
-                <ul>
-                    <li>Java</li>
-                    <li>JavaScript</li>
-                    <li>Python</li>
-                    <li>SQL</li>
-                    <li>HTML5</li>
-                    <li>CSS3</li>
-                </ul>
-            </div>
-            <div class="skill-category">
-                <h3>Frameworks & Tools</h3>
-                <ul>
-                    <li>Spring & Hibernate</li>
-                    <li>Streamlit</li>
-                    <li>JDBC</li>
-                    <li>Git & GitHub</li>
-                    <li>VS Code</li>
-                    <li>Maven</li>
-                </ul>
-            </div>
-            <div class="skill-category">
-                <h3>Soft Skills</h3>
-                <ul>
-                    <li>Problem-Solving</li>
-                    <li>Communication</li>
-                    <li>Teamwork</li>
-                    <li>Adaptability</li>
-                    <li>Time Management</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills-grid">
+<div class="skill-category">
+<h3>Languages</h3>
+<ul>
+<li>Java</li>
+<li>JavaScript</li>
+<li>Python</li>
+<li>SQL</li>
+<li>HTML5</li>
+<li>CSS3</li>
+</ul>
+</div>
+<div class="skill-category">
+<h3>Frameworks & Tools</h3>
+<ul>
+<li>Spring & Hibernate</li>
+<li>Streamlit</li>
+<li>JDBC</li>
+<li>Git & GitHub</li>
+<li>VS Code</li>
+<li>Maven</li>
+</ul>
+</div>
+<div class="skill-category">
+<h3>Soft Skills</h3>
+<ul>
+<li>Problem-Solving</li>
+<li>Communication</li>
+<li>Teamwork</li>
+<li>Adaptability</li>
+<li>Time Management</li>
+</ul>
+</div>
+</div>
+</section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <div class="contact-info">
-            <div class="contact-item">
-                <i class="fas fa-envelope"></i>
-                <a href="mailto:janardhan59w@gmail.com">janardhan59w@gmail.com</a>
-            </div>
-            <div class="contact-item">
-                <i class="fas fa-phone"></i>
-                <span>+91-9390720106</span>
-            </div>
-            <div class="contact-item">
-                <i class="fas fa-link"></i>
-                <a href="https://www.linkedin.com/in/mangali-janardhan" target="_blank" rel="noopener">linkedin.com/in/mangali-janardhan</a>
-            </div>
-            <div class="contact-item">
-                <i class="fab fa-github"></i>
-                <a href="https://github.com/janardhan493" target="_blank" rel="noopener">github.com/janardhan493</a>
-            </div>
-        </div>
-    </section>
+<section id="contact">
+<h2>Contact</h2>
+<div class="contact-info">
+<div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:janardhan59w@gmail.com">janardhan59w@gmail.com</a></div>
+<div class="contact-item"><i class="fas fa-phone"></i><span>+91-9390720106</span></div>
+<div class="contact-item"><i class="fas fa-link"></i><a href="https://www.linkedin.com/in/mangali-janardhan">linkedin.com/in/mangali-janardhan</a></div>
+<div class="contact-item"><i class="fab fa-github"></i><a href="https://github.com/janardhan493">github.com/janardhan493</a></div>
+</div>
+</section>
 </div>
 
-<footer>
-    &copy; 2025 Mangali Janardhan. All rights reserved.
-</footer>
+<footer>&copy; 2025 Mangali Janardhan. All rights reserved.</footer>
 
 </body>
 </html>
